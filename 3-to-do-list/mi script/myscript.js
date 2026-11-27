@@ -1,6 +1,4 @@
-let main = document.getElementById("main");
 let boton = document.getElementById("boton");
-let lista_completa = document.getElementById("lista");
 let lista_ordenada = document.getElementById("lista_ordenada");
 let tarea = document.getElementById("tarea");
 

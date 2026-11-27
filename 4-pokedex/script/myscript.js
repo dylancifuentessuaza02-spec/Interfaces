@@ -191,6 +191,29 @@ const lista_pokemons = document.createElement("p");
 let lista_desordenada = document.getElementById("lista_desordenada");
 let lista = document.getElementById("lista");
 let lista_desordenada_2 = document.getElementById("lista_desordenada_2");
+let lista_imagenes = document.getElementById("lista_imagenes");
+let boton_todos = document.querySelector(".boton_todos");
+let info_div = document.getElementById("info");
+
+
+boton_todos.addEventListener("click", function() {
+    lista_desordenada_2.innerHTML = "";
+
+    pokemons.forEach(pokemon => {
+        const linea_imagen_pokemon = document.createElement("li");
+        linea_imagen_pokemon.id = "lista_imagenes_pokemon";
+         
+
+        const imagen_todos = document.createElement("img");
+        imagen_todos.className = "img_all"
+        imagen_todos.src = pokemon.imagen;
+
+        linea_imagen_pokemon.append(imagen_todos);
+        lista_imagenes.appendChild(linea_imagen_pokemon);
+        // lista_desordenada_2.appendChild(linea_imagen_pokemon);
+    })
+})
+
 
 pokemons.forEach(pokemon => {
     const linea_pokemon = document.createElement("li");
@@ -202,6 +225,7 @@ pokemons.forEach(pokemon => {
     
     boton.addEventListener("click", function(){
         lista_desordenada_2.innerHTML = "";
+        lista_imagenes.innerHTML = "";
 
         const datos = document.createElement("li");
 
