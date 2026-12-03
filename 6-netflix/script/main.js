@@ -10,7 +10,7 @@ const movies = [
 const main = document.querySelector("#main");
 
 movies.forEach(movie => {
-  fetch(`http://www.omdbapi.com/?apikey=2a5d5718&i=${movie}`)
+  fetch(`https://www.omdbapi.com/?apikey=2a5d5718&i=${movie}`)
     .then(response => response.json())
     .then(data => {
       let img = document.createElement("img");
@@ -23,7 +23,7 @@ movies.forEach(movie => {
       main.appendChild(info);
 
       info.addEventListener("click", function (){
-        localStorage.setItem("Title", data.Title);
+        localStorage.setItem("imdbID", data.imdbID);
       })
     })
     .catch(error => console.log(error));
